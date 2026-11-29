@@ -16,7 +16,9 @@ static class ReleaseNotes
     }
 
     // Newest first.
-    internal static readonly Entry[] All = { new Entry { Version = "3.14.0.0", Title = "Skill'ler yalnızca tuşla atılıyor; paketle atma kaldırıldı",
+    internal static readonly Entry[] All = { new Entry { Version = "3.14.1.0", Title = "28 Kasım oyun güncellemesine uyum",
+        Items = new[] { "Düzeltme: Oyunun 27 Kasım gecesi gelen güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti; bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün adresleri (gönderme, hareket, Reverse, navigasyon, binek, Grim yazısı) eski modülün kodu eşlenerek bulundu ve doğrulandı; bilinmeyen sürümler eskisi gibi reddedilmeye devam eder." } },
+        new Entry { Version = "3.14.0.0", Title = "Skill'ler yalnızca tuşla atılıyor; paketle atma kaldırıldı",
         Items = new[] { "Kaldırıldı: Skill'leri kimlikle (paketle) atma. Bu yöntem oyunun gönderme yolunu botun kendi iş parçacığından çağırdığı için oyunun çökmesine yol açıyordu; hotbar tuşuyla atarken sorun görülmedi. Artık skill'ler yalnızca hotbar tuşuna basılarak atılır, oyun penceresi önde olmalıdır ve arka planda skill atılmaz. Bot oyuna skill paketi göndermez (cast opcode'u izin listesinden çıkarıldı).",
         "Kaldırıldı: “Karakterin skilleri” sekmesi (bellek taraması, tüm skiller tablosu, Listeye ekle, Kimlikle sına) ve Parti buff satır türü. Eski Parti buff satırları listede kalır ama atılmaz.",
         "Yeni: Skill satırının ilk alanı “Hotbar tuşu”: alana tıklayıp tuşa bas (1-9, 0, A-Z, F1-F12). Tuşu olmayan satır turuncu çerçeve ve “TUŞ YOK · atılmaz” ile işaretlenir; çalıştırırken kaç satırın atılmayacağı günlüğe yazılır. “+ Skill ekle” ilk boş tuşla yeni satır açar.",

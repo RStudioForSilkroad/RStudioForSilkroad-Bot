@@ -202,7 +202,11 @@ sealed class GuardBuild
         // by its first instructions (size check 0xfa0, opcode 0x7005) and its thunk
         new GuardBuild { Label = "rev 36", Hash = "D0F66E9659CEEA0E8C39326522D5A7443A2E328D66C1E6C7D8C107B780E874DB", Stamp = 0x6b06585f, ImageSize = 0x1b29000,
             Sender = 0x106BD, Move = 0x8ECF30, Reverse = 0x8EA3E0, Navigation = 0x811D70, MountUid = 0xE63470, GrimText = 0xD03A00,
-            MountDown = 0x517E90, MountUp = 0x517DB0 }
+            MountDown = 0x517E90, MountUp = 0x517DB0 },
+        // update of 2026-11-28 (patch of the night of the 27th): same method; the send function sits at 0x63480 and its thunk at 0x106C7
+        new GuardBuild { Label = "rev 37", Hash = "CC85C8772809751E7B5FC600E03F364B66424807FE1522CC852629344CA566CE", Stamp = 0x6b09d8ef, ImageSize = 0x1b2d000,
+            Sender = 0x106C7, Move = 0x8EE360, Reverse = 0x8EB810, Navigation = 0x811DC0, MountUid = 0xE65480, GrimText = 0xD05A00,
+            MountDown = 0x517EE0, MountUp = 0x517E00 }
     };
 
     internal static GuardBuild ByHash(string hash)
