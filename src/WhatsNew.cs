@@ -16,7 +16,10 @@ static class ReleaseNotes
     }
 
     // Newest first.
-    internal static readonly Entry[] All = { new Entry { Version = "3.14.1.0", Title = "28 Kasım oyun güncellemesine uyum",
+    internal static readonly Entry[] All = { new Entry { Version = "3.14.2.0", Title = "9 Aralık oyun güncellemesine uyum (kısmi)",
+        Items = new[] { "Düzeltme: Oyunun 9 Aralık güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti; bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün gönderme, hareket, Reverse, navigasyon ve binek bin/in adresleri eski modülün kodu eşlenerek bulundu; bilinmeyen sürümler eskisi gibi reddedilmeye devam eder.",
+        "Bilinen: Bu sürümde iki veri adresi henüz bulunamadı: binilen hayvanın kimliği ve Grim HUD yazısı. Bu yüzden bot şimdilik binek durumunu ve Grim HUD yazısını okumaz (yanlış bellek okumaktansa kapalı); Grim giriş/bitiş algısı ve kervan binek denetimi çalışmayabilir. Adresler oyun açıkken bulunup sonraki sürümde eklenecek." } },
+        new Entry { Version = "3.14.1.0", Title = "28 Kasım oyun güncellemesine uyum",
         Items = new[] { "Düzeltme: Oyunun 27 Kasım gecesi gelen güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti; bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün adresleri (gönderme, hareket, Reverse, navigasyon, binek, Grim yazısı) eski modülün kodu eşlenerek bulundu ve doğrulandı; bilinmeyen sürümler eskisi gibi reddedilmeye devam eder." } },
         new Entry { Version = "3.14.0.0", Title = "Skill'ler yalnızca tuşla atılıyor; paketle atma kaldırıldı",
         Items = new[] { "Kaldırıldı: Skill'leri kimlikle (paketle) atma. Bu yöntem oyunun gönderme yolunu botun kendi iş parçacığından çağırdığı için oyunun çökmesine yol açıyordu; hotbar tuşuyla atarken sorun görülmedi. Artık skill'ler yalnızca hotbar tuşuna basılarak atılır, oyun penceresi önde olmalıdır ve arka planda skill atılmaz. Bot oyuna skill paketi göndermez (cast opcode'u izin listesinden çıkarıldı).",

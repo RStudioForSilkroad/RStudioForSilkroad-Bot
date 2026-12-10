@@ -206,7 +206,13 @@ sealed class GuardBuild
         // update of 2026-11-28 (patch of the night of the 27th): same method; the send function sits at 0x63480 and its thunk at 0x106C7
         new GuardBuild { Label = "rev 37", Hash = "CC85C8772809751E7B5FC600E03F364B66424807FE1522CC852629344CA566CE", Stamp = 0x6b09d8ef, ImageSize = 0x1b2d000,
             Sender = 0x106C7, Move = 0x8EE360, Reverse = 0x8EB810, Navigation = 0x811DC0, MountUid = 0xE65480, GrimText = 0xD05A00,
-            MountDown = 0x517EE0, MountUp = 0x517E00 }
+            MountDown = 0x517EE0, MountUp = 0x517E00 },
+        // update of 2026-12-09 (rev 39 of the launcher): the old DLL copies were gone, so the functions were matched against the 15.11 build (GuardyNE2.dll);
+        // the send function sits at 0x69360 and its thunk at 0x1225b. MountUid and GrimText are data, not code: 0 means "not found yet" and the bot
+        // then leaves the mount and Grim HUD readings off instead of reading wrong memory.
+        new GuardBuild { Label = "rev 39", Hash = "E3AE37D5FE7DEF2A52E524618D0DCB31DB0A090B338CF60D8CCD4D123C7EE83F", Stamp = 0x6b18695b, ImageSize = 0x2280000,
+            Sender = 0x1225B, Move = 0xA30230, Reverse = 0xA2D650, Navigation = 0x950700, MountUid = 0, GrimText = 0,
+            MountDown = 0x55E2C0, MountUp = 0x55E1E0 }
     };
 
     internal static GuardBuild ByHash(string hash)
@@ -442,7 +448,7 @@ sealed class GameReader : IDisposable
         ReadGrim(snap);
         try
         {
-            if (GuardBase != 0 && Guard != null)
+            if (GuardBase != 0 && Guard != null && Guard.MountUid != 0)
             {
                 snap.MountUid = U32(GuardBase + Guard.MountUid);
                 snap.MountKnown = true;
@@ -588,7 +594,7 @@ sealed class GameReader : IDisposable
 
     void ReadGrim(Snapshot s)
     {
-        if (GuardBase == 0 || Guard == null)
+        if (GuardBase == 0 || Guard == null || Guard.GrimText == 0)
             return;
         try
         {
