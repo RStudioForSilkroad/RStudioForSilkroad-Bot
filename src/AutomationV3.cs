@@ -459,6 +459,10 @@ sealed class V3Settings
     public List<SkillSlot> Skills = new List<SkillSlot>();
     public bool BackgroundWalk = true, NotifyDone = true;
     public bool BackgroundKeys;
+    // Keys pressed once, in order, when a Grim dungeon is entered (for example "F2 1 2 3 4 F1": switch the hotbar, press the buffs, switch back).
+    // Empty = off. GrimOpeningDelay = milliseconds to wait after each key (a buff needs its cast time).
+    public string GrimOpeningKeys = "";
+    public int GrimOpeningDelay = 1200;
     public SkillOptions SkillOptions = new SkillOptions();
     public List<SkillProfile> SkillProfiles = new List<SkillProfile>();
     public string ActiveSkillProfile = "";

@@ -140,6 +140,26 @@ sealed class SkillRotation
         return 0;
     }
 
+    // A list of hotbar keys written with spaces, commas or semicolons ("F2 1 2 3 4 F1"): the key codes in order. bad = the first word that is not a usable key (else null).
+    internal static List<ushort> ParseSequence(string text, out string bad)
+    {
+        var keys = new List<ushort>();
+        bad = null;
+        if (string.IsNullOrWhiteSpace(text))
+            return keys;
+        foreach (string word in text.Split(new[] { ' ', ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            ushort key = ParseKey(word);
+            if (key == 0)
+            {
+                bad = word;
+                return new List<ushort>();
+            }
+            keys.Add(key);
+        }
+        return keys;
+    }
+
     // The key name for a pressed key (1-9, 0, A-Z, F1-F12; the number pad counts as the number row), or null when the key cannot be a hotbar key.
     internal static string NameOfKey(System.Windows.Forms.Keys key)
     {

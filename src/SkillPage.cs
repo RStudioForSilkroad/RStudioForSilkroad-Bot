@@ -9,7 +9,12 @@ sealed partial class MemorySelectV3Form
 {
     readonly CheckBox skillListBox = new CheckBox(), backgroundKeys = new CheckBox(), optBuffWhileAttacking = new CheckBox(),
         optRearm = new CheckBox(), optInOrder = new CheckBox(), optFallback = new CheckBox(), optBuffOnly = new CheckBox(), optWeaponSwap = new CheckBox();
-    readonly NumericUpDown optCastPace = new NumericUpDown();
+    readonly NumericUpDown optCastPace = new NumericUpDown(), grimOpeningDelay = new NumericUpDown();
+    readonly TextBox grimOpeningKeys = new TextBox();
+    // The Grim entry key sequence: the keys, the next one to press, and whether it is still to be pressed (set when a dungeon run is detected).
+    List<ushort> grimOpening = new List<ushort>();
+    int grimOpeningIndex, grimOpeningFails;
+    bool grimOpeningPending;
     readonly DataGridView skillGrid = new DataGridView();
     readonly ComboBox profileBox = new ComboBox(), templateBox = new ComboBox();
     readonly Label skillInfo = new Label(), buffInfo = new Label();
@@ -88,6 +93,20 @@ sealed partial class MemorySelectV3Form
         row = SkillRow(content);
         ConfigureCheck(optBuffOnly, "Saldırma, yalnız buff / iyileştirme yap (Cleric, Bard gibi)", false, 0);
         row.Controls.Add(optBuffOnly);
+        content.Controls.Add(SectionTitle("Grim girişinde tuş dizisi"));
+        row = SkillRow(content);
+        grimOpeningKeys.Width = 220;
+        grimOpeningKeys.Margin = new Padding(0, 3, 12, 0);
+        locked.Add(grimOpeningKeys);
+        Num(grimOpeningDelay, 300, 10000, 1200);
+        row.Controls.Add(Caption("Tuşlar"));
+        row.Controls.Add(grimOpeningKeys);
+        row.Controls.Add(Caption("Her tuştan sonra bekle (ms)"));
+        row.Controls.Add(grimOpeningDelay);
+        row = SkillRow(content);
+        row.Controls.Add(new Label { AutoSize = false, Width = 820, Height = 40, Tag = "muted", Margin = new Padding(0, 0, 0, 4), Text =
+            "Grim dungeon’a girilince bir kez, sırayla basılır. Örnek: F2 1 2 3 4 F1 (ikinci hotbar’a geç, buff’ları bas, birinciye dön). " +
+            "Basılırken bot ne yürür ne saldırır. Boş bırakırsan kapalıdır. Tuşlar: 1-9, 0, A-Z, F1-F12; boşlukla ayır." });
         // Weapon swap and the cast pace belonged to skills sent as packets; they are not shown and not used (the stored values are kept).
         ConfigureCheck(optWeaponSwap, "", true, 0);
         Num(optCastPace, 20, 150, 40, 0, 80);
@@ -297,6 +316,8 @@ sealed partial class MemorySelectV3Form
     {
         skillListBox.Checked = s.SkillList;
         backgroundKeys.Checked = s.BackgroundKeys;
+        grimOpeningKeys.Text = s.GrimOpeningKeys ?? "";
+        SetValue(grimOpeningDelay, s.GrimOpeningDelay < 300 || s.GrimOpeningDelay > 10000 ? 1200 : s.GrimOpeningDelay);
         ApplySkillOptions(s.SkillOptions);
         if (s.Skills != null && s.Skills.Count > 0)
             LoadSkillRows(s.Skills);
@@ -310,6 +331,8 @@ sealed partial class MemorySelectV3Form
             return;
         s.SkillList = skillListBox.Checked;
         s.BackgroundKeys = backgroundKeys.Checked;
+        s.GrimOpeningKeys = grimOpeningKeys.Text.Trim();
+        s.GrimOpeningDelay = (int)grimOpeningDelay.Value;
         s.SkillOptions = SkillOptionsFromUi();
         s.Skills = SkillSlotsFromGrid();
         s.ActiveSkillProfile = profileBox.Text.Trim();
@@ -415,6 +438,47 @@ sealed partial class MemorySelectV3Form
         if (key == 0 || !Press(key))
             return false;
         nextKey = now + RunDelay;
+        return true;
+    }
+
+    // The Grim entry key sequence: pressed once when a dungeon run is detected. While it runs the rest of the tick waits (no walking, no attack),
+    // because the hotbar page is not the attack page yet. True while the sequence is still going.
+    void BeginGrimOpening()
+    {
+        string bad;
+        grimOpening = SkillRotation.ParseSequence(grimOpeningKeys.Text, out bad);
+        grimOpeningIndex = grimOpeningFails = 0;
+        grimOpeningPending = grimOpening.Count > 0 && RunSendKeys;
+        if (grimOpeningPending)
+            Log("Grim girişi: tuş dizisi basılacak (" + grimOpeningKeys.Text.Trim() + ").");
+    }
+
+    bool GrimOpeningTick(long now)
+    {
+        if (!grimOpeningPending)
+            return false;
+        if (!grim.Running || !RunSendKeys || grimOpeningIndex >= grimOpening.Count)
+        {
+            if (grim.Running && grimOpeningIndex >= grimOpening.Count)
+                Log("Grim girişi: tuş dizisi bitti.");
+            grimOpeningPending = false;
+            return false;
+        }
+        status.Text = "Grim girişi: tuş dizisi " + (grimOpeningIndex + 1) + "/" + grimOpening.Count + ".";
+        if (heldScan != 0 || now < nextKey)
+            return true;
+        if (Press(grimOpening[grimOpeningIndex]))
+        {
+            grimOpeningIndex++;
+            grimOpeningFails = 0;
+            nextKey = now + Math.Max(RunDelay, (int)grimOpeningDelay.Value);
+        }
+        else if (++grimOpeningFails >= 20)
+        {
+            Log("Grim girişi: tuş gönderilemedi, dizi atlandı.");
+            grimOpeningPending = false;
+            return false;
+        }
         return true;
     }
 

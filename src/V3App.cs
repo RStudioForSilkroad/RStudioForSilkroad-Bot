@@ -287,7 +287,11 @@ sealed partial class MemorySelectV3Form : Form
         }
         if (mode == OperationMode.Grim && !RunSendKeys)
             throw new InvalidOperationException("Av / Ayarlar içindeki Hedef doğrulanınca tuşlara bas seçeneğini aç.");
-        if (HotkeyPolicy.Conflicts(shortcutKey, shortcutMods, list, RunZerk))
+        string badOpening;
+        var opening = SkillRotation.ParseSequence(grimOpeningKeys.Text, out badOpening);
+        if (badOpening != null)
+            throw new InvalidOperationException("Grim girişi tuş dizisinde geçersiz tuş: " + badOpening + " (1-9, 0, A-Z, F1-F12).");
+        if (HotkeyPolicy.Conflicts(shortcutKey, shortcutMods, list.Concat(opening).ToList(), RunZerk))
             throw new InvalidOperationException("Başlat/durdur kısayolu saldırı veya Berserk tuşuyla aynı. Kısayolu değiştir.");
         SaveSettingsQuietly();
         routeWalker.Reset();
@@ -305,6 +309,7 @@ sealed partial class MemorySelectV3Form : Form
         operation = mode;
         wanted = lastRequest = 0;
         attempts = keyIndex = 0;
+        grimOpeningPending = false;
         nextRequest = nextKey = nextMove = 0;
         returning = false;
         grimHolding = grimWaiting = false;
@@ -701,6 +706,9 @@ sealed partial class MemorySelectV3Form : Form
                 BeginOperation(OperationMode.Grim);
                 Log("Dungeon algılandı: " + grim.Location);
             }
+            // A dungeon run was just detected (also in a queue or after a walk to the entrance): the entry key sequence is due once.
+            if (began && active)
+                BeginGrimOpening();
             if (!active)
                 return;
             string clientProblem = ClientLogProblem(now);
@@ -830,6 +838,12 @@ sealed partial class MemorySelectV3Form : Form
             if (operation == OperationMode.Travel)
             {
                 ExpeditionTick(now);
+                return;
+            }
+            if (operation == OperationMode.Grim && GrimOpeningTick(now))
+            {
+                approachWatch.Pause(elapsed);
+                routeWalker.Pause(elapsed);
                 return;
             }
             if (PressSupport(now))

@@ -414,6 +414,17 @@ partial class V3Checks
             SkillRotation.NextFreeKey(new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" }) == "F1" && SkillRotation.NextFreeKey(new[] { "f1", "2" }) == "1",
             "A new row starts with the first hotbar key that is not used yet");
 
+        // ---- the Grim entry key sequence ----
+        string badKey;
+        var seq = SkillRotation.ParseSequence("F2 1,2;3  4 f1", out badKey);
+        A(badKey == null && seq.Count == 6 && seq[0] == 0x71 && seq[1] == '1' && seq[4] == '4' && seq[5] == 0x70, "The entry sequence reads F2 1 2 3 4 F1 in order");
+        A(SkillRotation.ParseSequence("", out badKey).Count == 0 && badKey == null && SkillRotation.ParseSequence("  ", out badKey).Count == 0 && badKey == null,
+            "An empty entry sequence means off");
+        A(SkillRotation.ParseSequence("1 F13 2", out badKey).Count == 0 && badKey == "F13", "A wrong key in the entry sequence is named and nothing is returned");
+        var openingSettings = new JavaScriptSerializer().Deserialize<V3Settings>(new JavaScriptSerializer().Serialize(new V3Settings { GrimOpeningKeys = "F2 1 2 3 4 F1", GrimOpeningDelay = 900 }));
+        A(openingSettings.GrimOpeningKeys == "F2 1 2 3 4 F1" && openingSettings.GrimOpeningDelay == 900 &&
+            new JavaScriptSerializer().Deserialize<V3Settings>("{}").GrimOpeningKeys == "", "The entry sequence is saved and an old settings file leaves it off");
+
         // ---- old party buff rows are kept and never used ----
         var party = new SkillRotation();
         party.Load(new[]
