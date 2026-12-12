@@ -212,7 +212,11 @@ sealed class GuardBuild
         // then leaves the mount and Grim HUD readings off instead of reading wrong memory.
         new GuardBuild { Label = "rev 39", Hash = "E3AE37D5FE7DEF2A52E524618D0DCB31DB0A090B338CF60D8CCD4D123C7EE83F", Stamp = 0x6b18695b, ImageSize = 0x2280000,
             Sender = 0x1225B, Move = 0xA30230, Reverse = 0xA2D650, Navigation = 0x950700, MountUid = 0, GrimText = 0,
-            MountDown = 0x55E2C0, MountUp = 0x55E1E0 }
+            MountDown = 0x55E2C0, MountUp = 0x55E1E0 },
+        // update of 2026-12-11 (rev 41): every function moved by the same small amount as the send function (+0xA0 in code); same matching method
+        new GuardBuild { Label = "rev 41", Hash = "99252106501837A2AD249DD84A581150886A39A125B93CC411EC57C0B25F73E7", Stamp = 0x6b1b2233, ImageSize = 0x2307000,
+            Sender = 0x12288, Move = 0xA302D0, Reverse = 0xA2D6F0, Navigation = 0x9507A0, MountUid = 0, GrimText = 0,
+            MountDown = 0x55E360, MountUp = 0x55E280 }
     };
 
     internal static GuardBuild ByHash(string hash)

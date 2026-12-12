@@ -16,7 +16,10 @@ static class ReleaseNotes
     }
 
     // Newest first.
-    internal static readonly Entry[] All = { new Entry { Version = "3.14.2.0", Title = "9 Aralık oyun güncellemesine uyum (kısmi)",
+    internal static readonly Entry[] All = { new Entry { Version = "3.14.3.0", Title = "12 Aralık oyun güncellemesine uyum (kısmi)",
+        Items = new[] { "Düzeltme: Oyunun 12 Aralık güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti (başlatıcı sürümü 41); bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün gönderme, hareket, Reverse, navigasyon ve binek bin/in adresleri eski modülün kodu eşlenerek bulundu ve canlı Grim D09 koşusunda denendi (uzak çağrılarda hata yok); bilinmeyen sürümler eskisi gibi reddedilmeye devam eder.",
+        "Bilinen: Binilen hayvanın kimliği ve Grim HUD yazısı için iki veri adresi hâlâ bulunamadı; bot bunları şimdilik okumaz (yanlış bellek okumaktansa kapalı). Grim zindanına giriş konumdan anlaşılır, ama HUD yazısına bağlı bitiş algısı ve kervan binek denetimi çalışmayabilir. Adresler bulunursa sonraki sürümde eklenecek." } },
+        new Entry { Version = "3.14.2.0", Title = "9 Aralık oyun güncellemesine uyum (kısmi)",
         Items = new[] { "Düzeltme: Oyunun 9 Aralık güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti; bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün gönderme, hareket, Reverse, navigasyon ve binek bin/in adresleri eski modülün kodu eşlenerek bulundu; bilinmeyen sürümler eskisi gibi reddedilmeye devam eder.",
         "Bilinen: Bu sürümde iki veri adresi henüz bulunamadı: binilen hayvanın kimliği ve Grim HUD yazısı. Bu yüzden bot şimdilik binek durumunu ve Grim HUD yazısını okumaz (yanlış bellek okumaktansa kapalı); Grim giriş/bitiş algısı ve kervan binek denetimi çalışmayabilir. Adresler oyun açıkken bulunup sonraki sürümde eklenecek." } },
         new Entry { Version = "3.14.1.0", Title = "28 Kasım oyun güncellemesine uyum",
