@@ -16,7 +16,10 @@ static class ReleaseNotes
     }
 
     // Newest first.
-    internal static readonly Entry[] All = { new Entry { Version = "3.14.4.0", Title = "Grim girişinde tuş dizisi",
+    internal static readonly Entry[] All = { new Entry { Version = "3.14.5.0", Title = "20 Aralık oyun güncellemesine uyum (kısmi)",
+        Items = new[] { "Düzeltme: Oyunun 20 Aralık güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti; bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün gönderme, hareket, Reverse ve binek bin/in adresleri eski modülün kodu eşlenerek bulundu; navigasyon işlevi yeniden derlenmişti, değişmeyen orta kısmından ve imzasından bulundu. Bilinmeyen sürümler eskisi gibi reddedilmeye devam eder.",
+        "Bilinen: Bu sürüm canlı oyunda henüz denenmedi; özellikle navigasyon (Grim zemin yoklaması) ilk koşuda dikkatle izlenmeli. Binilen hayvanın kimliği ve Grim HUD yazısı adresleri hâlâ bulunamadı; bot bunları okumaz, Grim bitiş algısı ve kervan binek denetimi çalışmayabilir." } },
+        new Entry { Version = "3.14.4.0", Title = "Grim girişinde tuş dizisi",
         Items = new[] { "Yeni: Skiller ▸ Seçenekler sayfasında “Grim girişinde tuş dizisi”. Bot bir Grim dungeon’a girince yazdığın tuşlara bir kez, sırayla basar; örneğin F2 1 2 3 4 F1 (ikinci hotbar’a geç, oradaki buff’ları bas, birinciye dön). Her tuştan sonra beklenecek süre ayarlanır (varsayılan 1200 ms). Dizi sürerken bot yürümez ve saldırmaz; sıra bitince normal av başlar. Alan boşsa özellik kapalıdır. Kuyrukta her yeni dungeon’da yeniden basılır." } },
         new Entry { Version = "3.14.3.0", Title = "12 Aralık oyun güncellemesine uyum (kısmi)",
         Items = new[] { "Düzeltme: Oyunun 12 Aralık güncellemesi koruma modülünü (GuardyNE.dll) yine değiştirmişti (başlatıcı sürümü 41); bot \"Desteklenmeyen GuardyNE.dll sürümü\" diyip bağlanamıyordu. Yeni modülün gönderme, hareket, Reverse, navigasyon ve binek bin/in adresleri eski modülün kodu eşlenerek bulundu ve canlı Grim D09 koşusunda denendi (uzak çağrılarda hata yok); bilinmeyen sürümler eskisi gibi reddedilmeye devam eder.",

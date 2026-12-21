@@ -216,7 +216,14 @@ sealed class GuardBuild
         // update of 2026-12-11 (rev 41): every function moved by the same small amount as the send function (+0xA0 in code); same matching method
         new GuardBuild { Label = "rev 41", Hash = "99252106501837A2AD249DD84A581150886A39A125B93CC411EC57C0B25F73E7", Stamp = 0x6b1b2233, ImageSize = 0x2307000,
             Sender = 0x12288, Move = 0xA302D0, Reverse = 0xA2D6F0, Navigation = 0x9507A0, MountUid = 0, GrimText = 0,
-            MountDown = 0x55E360, MountUp = 0x55E280 }
+            MountDown = 0x55E360, MountUp = 0x55E280 },
+        // update of 2026-12-20 (picked up on the 21st): the rev 41 copy was gone, so again matched against the 15.11 build. Move, Reverse, MountDown and MountUp
+        // matched 200 bytes of code each (MountUp 24); Navigation was recompiled (bigger frame, a global flag instead of the context call) and was found
+        // by its unchanged middle part (region test + six movss) and its signature; the send function sits at 0x79fc0 and its thunk at 0x13b01.
+        // MountUid and GrimText are still unknown (0).
+        new GuardBuild { Label = "20.12", Hash = "5659CEE48588CF8EE66BAD960093B3121E0E0AA68D6B1132957F72A985760857", Stamp = 0x6b26c0db, ImageSize = 0x2459000,
+            Sender = 0x13B01, Move = 0xB1EA20, Reverse = 0xB1BD60, Navigation = 0xA32DA0, MountUid = 0, GrimText = 0,
+            MountDown = 0x5A8000, MountUp = 0x5A7F20 }
     };
 
     internal static GuardBuild ByHash(string hash)
